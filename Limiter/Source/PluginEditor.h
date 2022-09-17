@@ -14,12 +14,12 @@
 //==============================================================================
 /**
 */
-class AudioPluginAudioProcessorEditor  : public juce::AudioProcessorEditor,
+class LimiterAudioProcessorEditor  : public juce::AudioProcessorEditor,
 public juce::Slider::Listener
 {
 public:
-    AudioPluginAudioProcessorEditor (AudioPluginAudioProcessor&);
-    ~AudioPluginAudioProcessorEditor() override;
+    LimiterAudioProcessorEditor (LimiterAudioProcessor&);
+    ~LimiterAudioProcessorEditor() override;
 
     //==============================================================================
     void paint (juce::Graphics&) override;
@@ -29,8 +29,8 @@ public:
 private:
     // This reference is provided as a quick way for your editor to
     // access the processor object that created it.
-    juce::Slider GainSlider;
-    AudioPluginAudioProcessor& audioProcessor;
+    juce::Slider CeilingSlider;
+    LimiterAudioProcessor& audioProcessor;
 
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (AudioPluginAudioProcessorEditor)
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (LimiterAudioProcessorEditor)
 };
