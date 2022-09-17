@@ -41,6 +41,7 @@ LimiterAudioProcessorEditor::LimiterAudioProcessorEditor (LimiterAudioProcessor&
     ReleaseSlider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
     ReleaseSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
     ReleaseSlider.setRange(0.01f, 1000.0f, 0.01);
+    ReleaseSlider.setSkewFactorFromMidPoint(1.0);
     ReleaseSlider.setValue(1.0f);
     ReleaseSlider.addListener(this);
     addAndMakeVisible(ReleaseSlider);
