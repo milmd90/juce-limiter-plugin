@@ -56,17 +56,19 @@ public:
     void getStateInformation (juce::MemoryBlock& destData) override;
     void setStateInformation (const void* data, int sizeInBytes) override;
     
+    //==============================================================================
     double rate = NULL;
-    bool above = false;
-    int releaseDuration = 0;
     
     float input { 0.0 };
     float threshhold { 0.0 };
     float ceiling { 0.0 };
     float release { 0.0 };
     
+    bool above = false;
+    int releaseDuration = 0;
 
 private:
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (LimiterAudioProcessor)
+    float applyCeiling (float signal);
 };

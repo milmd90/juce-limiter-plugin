@@ -158,12 +158,16 @@ void LimiterAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce
         // ..do something to the data...
         for (int sample = 0; sample < buffer.getNumSamples(); ++sample)
         {
-            float limit = juce::Decibels::decibelsToGain(ceiling);
-            float gain = limit/std::max(limit, std::abs(channelData[sample]));
-            channelData[sample] = channelData[sample] * gain;
-            
+            channelData[sample] = applyCeiling(channelData[sample]);
         }
     }
+}
+
+float LimiterAudioProcessor::applyCeiling(float signal)
+{
+    float limit = juce::Decibels::decibelsToGain(ceiling);
+    float gain = limit/std::max(limit, std::abs(signal));
+    return signal * gain;
 }
 
 //==============================================================================
