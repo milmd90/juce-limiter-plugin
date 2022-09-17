@@ -29,8 +29,11 @@ public:
 private:
     // This reference is provided as a quick way for your editor to
     // access the processor object that created it.
-    juce::Slider CeilingSlider;
     LimiterAudioProcessor& audioProcessor;
+    juce::Slider InputSlider;
+    juce::Slider ThresholdSlider;
+    juce::Slider CeilingSlider;
+    juce::Slider ReleaseSlider;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (LimiterAudioProcessorEditor)
 };

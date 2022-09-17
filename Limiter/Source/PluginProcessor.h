@@ -56,7 +56,15 @@ public:
     void getStateInformation (juce::MemoryBlock& destData) override;
     void setStateInformation (const void* data, int sizeInBytes) override;
     
+    double rate = NULL;
+    bool above = false;
+    int releaseDuration = 0;
+    
+    float input { 0.0 };
+    float threshhold { 0.0 };
     float ceiling { 0.0 };
+    float release { 0.0 };
+    
 
 private:
     //==============================================================================

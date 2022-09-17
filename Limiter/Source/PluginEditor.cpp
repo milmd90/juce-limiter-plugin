@@ -13,15 +13,37 @@
 LimiterAudioProcessorEditor::LimiterAudioProcessorEditor (LimiterAudioProcessor& p)
     : AudioProcessorEditor (&p), audioProcessor (p)
 {
-    CeilingSlider.setSliderStyle (juce::Slider::SliderStyle::LinearVertical);
-    CeilingSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
-    CeilingSlider.setRange (-60.0f, 0.0f, 0.01);
-    CeilingSlider.setValue(-0.1f);
-    CeilingSlider.addListener(this);
-    addAndMakeVisible(CeilingSlider);
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
     setSize (400, 300);
+    
+    InputSlider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
+    InputSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
+    InputSlider.setRange (-60.0f, 0.0f, 0.01);
+    InputSlider.setValue(-0.0f);
+    InputSlider.addListener(this);
+    addAndMakeVisible(InputSlider);
+    
+    ThresholdSlider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
+    ThresholdSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
+    ThresholdSlider.setRange (-60.0f, 0.0f, 0.01);
+    ThresholdSlider.setValue(-0.1f);
+    ThresholdSlider.addListener(this);
+    addAndMakeVisible(ThresholdSlider);
+    
+    CeilingSlider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
+    CeilingSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
+    CeilingSlider.setRange (-60.0f, 0.0f, 0.01);
+    CeilingSlider.setValue(-0.2f);
+    CeilingSlider.addListener(this);
+    addAndMakeVisible(CeilingSlider);
+    
+    ReleaseSlider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
+    ReleaseSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
+    ReleaseSlider.setRange (-60.0f, 0.0f, 0.01);
+    ReleaseSlider.setValue(-0.3f);
+    ReleaseSlider.addListener(this);
+    addAndMakeVisible(ReleaseSlider);
 }
 
 LimiterAudioProcessorEditor::~LimiterAudioProcessorEditor()
@@ -42,12 +64,23 @@ void LimiterAudioProcessorEditor::resized()
     
     // This is generally where you'll want to lay out the positions of any
     // subcomponents in your editor..
-    CeilingSlider.setBounds (getWidth() / 2 - 50, getHeight() / 2 - 50, 100, 150);
+    int boarder = getWidth()/40;
+    int frame = getWidth()-2*boarder;
+    InputSlider.setBounds (frame/4*0 +boarder, boarder, 100, 150);
+    ThresholdSlider.setBounds (frame/4*1 +boarder, boarder, 100, 150);
+    CeilingSlider.setBounds (frame/4*2 +boarder, boarder, 100, 150);
+    ReleaseSlider.setBounds (frame/4*3 +boarder, boarder, 100, 150);
 }
 
 void LimiterAudioProcessorEditor::sliderValueChanged(juce::Slider *slider)
 {
-    if (slider == &CeilingSlider) {
+    if (slider == &InputSlider) {
+        audioProcessor.input = InputSlider.getValue();
+    } else if (slider == &ThresholdSlider) {
+        audioProcessor.threshhold = ThresholdSlider.getValue();
+    } else if (slider == &CeilingSlider) {
         audioProcessor.ceiling = CeilingSlider.getValue();
+    } else if (slider == &ReleaseSlider) {
+        audioProcessor.release = ReleaseSlider.getValue();
     }
 }

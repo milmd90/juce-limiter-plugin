@@ -95,6 +95,7 @@ void LimiterAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBloc
 {
     // Use this method as the place to do any pre-playback
     // initialisation that you need..
+    rate = sampleRate;
 }
 
 void LimiterAudioProcessor::releaseResources()
