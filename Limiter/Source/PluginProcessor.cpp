@@ -157,7 +157,10 @@ void AudioPluginAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, 
         // ..do something to the data...
         for (int sample = 0; sample < buffer.getNumSamples(); ++sample)
         {
-            channelData[sample] = channelData[sample] * juce::Decibels::decibelsToGain(gain);
+            float limit = juce::Decibels::decibelsToGain(gain);
+            float ggain = limit/std::max(limit, std::abs(channelData[sample]));
+            channelData[sample] = channelData[sample] * ggain;
+            
         }
     }
 }
