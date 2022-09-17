@@ -19,29 +19,29 @@ LimiterAudioProcessorEditor::LimiterAudioProcessorEditor (LimiterAudioProcessor&
     
     InputSlider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
     InputSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
-    InputSlider.setRange (-60.0f, 0.0f, 0.01);
+    InputSlider.setRange(-60.0f, 0.0f, 0.01);
     InputSlider.setValue(-0.0f);
     InputSlider.addListener(this);
     addAndMakeVisible(InputSlider);
     
     ThresholdSlider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
     ThresholdSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
-    ThresholdSlider.setRange (-60.0f, 0.0f, 0.01);
-    ThresholdSlider.setValue(-0.1f);
+    ThresholdSlider.setRange(-60.0f, 0.0f, 0.01);
+    ThresholdSlider.setValue(-0.0f);
     ThresholdSlider.addListener(this);
     addAndMakeVisible(ThresholdSlider);
     
     CeilingSlider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
     CeilingSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
-    CeilingSlider.setRange (-60.0f, 0.0f, 0.01);
-    CeilingSlider.setValue(-0.2f);
+    CeilingSlider.setRange(-60.0f, 0.0f, 0.01);
+    CeilingSlider.setValue(-0.0f);
     CeilingSlider.addListener(this);
     addAndMakeVisible(CeilingSlider);
     
     ReleaseSlider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
     ReleaseSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
-    ReleaseSlider.setRange (-60.0f, 0.0f, 0.01);
-    ReleaseSlider.setValue(-0.3f);
+    ReleaseSlider.setRange(0.01f, 1000.0f, 0.01);
+    ReleaseSlider.setValue(1.0f);
     ReleaseSlider.addListener(this);
     addAndMakeVisible(ReleaseSlider);
 }
@@ -77,7 +77,7 @@ void LimiterAudioProcessorEditor::sliderValueChanged(juce::Slider *slider)
     if (slider == &InputSlider) {
         audioProcessor.input = InputSlider.getValue();
     } else if (slider == &ThresholdSlider) {
-        audioProcessor.threshhold = ThresholdSlider.getValue();
+        audioProcessor.threshold = ThresholdSlider.getValue();
     } else if (slider == &CeilingSlider) {
         audioProcessor.ceiling = CeilingSlider.getValue();
     } else if (slider == &ReleaseSlider) {

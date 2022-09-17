@@ -95,6 +95,7 @@ void LimiterAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBloc
 {
     // Use this method as the place to do any pre-playback
     // initialisation that you need..
+    DBG(sampleRate);
     rate = sampleRate;
 }
 
@@ -158,15 +159,41 @@ void LimiterAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce
         // ..do something to the data...
         for (int sample = 0; sample < buffer.getNumSamples(); ++sample)
         {
-            channelData[sample] = applyCeiling(channelData[sample]);
+            float inputSignal = channelData[sample];
+            float attenuatedSignal = applyInputAttenuation(inputSignal);
+            float compressedSignal = applyThresholdAttenuation(attenuatedSignal);
+            channelData[sample] = applyCeilingAttenuation(compressedSignal);
         }
     }
 }
 
-float LimiterAudioProcessor::applyCeiling(float signal)
-{
-    float limit = juce::Decibels::decibelsToGain(ceiling);
-    float gain = limit/std::max(limit, std::abs(signal));
+float LimiterAudioProcessor::applyInputAttenuation (float signal) {
+    float inputGain = juce::Decibels::decibelsToGain(input);
+    return signal * inputGain;
+}
+
+float LimiterAudioProcessor::applyThresholdAttenuation (float signal) {
+    float thresholdGain = juce::Decibels::decibelsToGain(threshold);
+    if (compressionGain < 1) {
+        compressionGain = std::min(1.0f, (compressionGain + releaseStep));
+//        DBG(compressionGain);
+    }
+    float newSignal = signal * compressionGain;
+    
+    if (std::abs(newSignal) < thresholdGain) {
+        return newSignal;
+    } else {
+        // use unattenuated signal for new calc
+        compressionGain = thresholdGain/std::max(thresholdGain, std::abs(signal));
+        int numReleaseSteps = release * rate/1000.0;
+        releaseStep = compressionGain / numReleaseSteps;
+        return signal * compressionGain;
+    }
+}
+
+float LimiterAudioProcessor::applyCeilingAttenuation (float signal) {
+    float ceilingGain = juce::Decibels::decibelsToGain(ceiling);
+    float gain = ceilingGain/std::max(ceilingGain, std::abs(signal));
     return signal * gain;
 }
 

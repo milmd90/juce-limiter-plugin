@@ -57,18 +57,20 @@ public:
     void setStateInformation (const void* data, int sizeInBytes) override;
     
     //==============================================================================
-    double rate = NULL;
+    double rate = 48000;
     
     float input { 0.0 };
-    float threshhold { 0.0 };
+    float threshold { 0.0 };
     float ceiling { 0.0 };
     float release { 0.0 };
     
-    bool above = false;
-    int releaseDuration = 0;
+    float compressionGain = 1.0;
+    float releaseStep = 0.0;
 
 private:
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (LimiterAudioProcessor)
-    float applyCeiling (float signal);
+    float applyInputAttenuation (float signal);
+    float applyThresholdAttenuation (float signal);
+    float applyCeilingAttenuation (float signal);
 };
