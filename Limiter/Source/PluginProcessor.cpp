@@ -176,7 +176,6 @@ float LimiterAudioProcessor::applyThresholdAttenuation (float signal) {
     float thresholdGain = juce::Decibels::decibelsToGain(threshold);
     if (compressionGain < 1) {
         compressionGain = std::min(1.0f, (compressionGain + releaseStep));
-//        DBG(compressionGain);
     }
     float newSignal = signal * compressionGain;
     
@@ -184,9 +183,12 @@ float LimiterAudioProcessor::applyThresholdAttenuation (float signal) {
         return newSignal;
     } else {
         // use unattenuated signal for new calc
-        compressionGain = thresholdGain/std::max(thresholdGain, std::abs(signal));
+        float aboveThreshold = (std::abs(signal) - thresholdGain) * ratio;
+        compressionGain = (aboveThreshold + thresholdGain) / std::abs(signal);
+
         int numReleaseSteps = release * rate/1000.0;
         releaseStep = compressionGain / numReleaseSteps;
+
         return signal * compressionGain;
     }
 }

@@ -57,7 +57,8 @@ public:
     void setStateInformation (const void* data, int sizeInBytes) override;
     
     //==============================================================================
-    double rate = 48000;
+    double rate = NULL;
+    float ratio = 1.0f / 20.0f;
     
     float input { 0.0 };
     float threshold { 0.0 };
