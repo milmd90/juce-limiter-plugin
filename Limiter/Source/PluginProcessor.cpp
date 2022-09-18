@@ -168,34 +168,34 @@ void LimiterAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce
 }
 
 float LimiterAudioProcessor::applyInputAttenuation (float signal) {
-    float inputGain = juce::Decibels::decibelsToGain(input);
-    return signal * inputGain;
+    float input = juce::Decibels::decibelsToGain(inputDBs);
+    return signal * input;
 }
 
 float LimiterAudioProcessor::applyThresholdAttenuation (float signal) {
-    float thresholdGain = juce::Decibels::decibelsToGain(threshold);
-    if (compressionGain < 1) {
-        compressionGain = std::min(1.0f, (compressionGain + releaseStep));
+    float threshold = juce::Decibels::decibelsToGain(thresholdDBs);
+    if (compression < 1) {
+        compression = std::min(1.0f, (compression + releaseStep));
     }
-    float newSignal = signal * compressionGain;
+    float newSignal = signal * compression;
     
-    if (std::abs(newSignal) < thresholdGain) {
+    if (std::abs(newSignal) < threshold) {
         return newSignal;
     } else {
         // use unattenuated signal for new calc
-        float aboveThreshold = (std::abs(signal) - thresholdGain) * ratio;
-        compressionGain = (aboveThreshold + thresholdGain) / std::abs(signal);
+        float aboveThreshold = (std::abs(signal) - threshold) * ratio;
+        compression = (aboveThreshold + threshold) / std::abs(signal);
 
         int numReleaseSteps = release * rate/1000.0;
-        releaseStep = compressionGain / numReleaseSteps;
+        releaseStep = compression / numReleaseSteps;
 
-        return signal * compressionGain;
+        return signal * compression;
     }
 }
 
 float LimiterAudioProcessor::applyCeilingAttenuation (float signal) {
-    float ceilingGain = juce::Decibels::decibelsToGain(ceiling);
-    float gain = ceilingGain/std::max(ceilingGain, std::abs(signal));
+    float ceiling = juce::Decibels::decibelsToGain(ceilingDBs);
+    float gain = ceiling/std::max(ceiling, std::abs(signal));
     return signal * gain;
 }
 

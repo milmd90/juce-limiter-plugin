@@ -60,12 +60,12 @@ public:
     double rate = NULL;
     float ratio = 1.0f / 20.0f;
     
-    float input { 0.0 };
-    float threshold { 0.0 };
-    float ceiling { 0.0 };
+    float inputDBs { 0.0 };
+    float thresholdDBs { 0.0 };
+    float ceilingDBs { 0.0 };
     float release { 0.0 };
     
-    float compressionGain = 1.0;
+    float compression = 1.0;
     float releaseStep = 0.0;
 
 private:

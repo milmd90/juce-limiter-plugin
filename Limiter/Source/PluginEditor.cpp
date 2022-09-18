@@ -19,21 +19,21 @@ LimiterAudioProcessorEditor::LimiterAudioProcessorEditor (LimiterAudioProcessor&
     
     InputSlider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
     InputSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
-    InputSlider.setRange(-60.0f, 0.0f, 0.01);
+    InputSlider.setRange(-20.0f, 0.0f, 0.01);
     InputSlider.setValue(-0.0f);
     InputSlider.addListener(this);
     addAndMakeVisible(InputSlider);
     
     ThresholdSlider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
     ThresholdSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
-    ThresholdSlider.setRange(-60.0f, 0.0f, 0.01);
+    ThresholdSlider.setRange(-30.0f, 0.0f, 0.01);
     ThresholdSlider.setValue(-0.0f);
     ThresholdSlider.addListener(this);
     addAndMakeVisible(ThresholdSlider);
     
     CeilingSlider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
     CeilingSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
-    CeilingSlider.setRange(-60.0f, 0.0f, 0.01);
+    CeilingSlider.setRange(-30.0f, 0.0f, 0.01);
     CeilingSlider.setValue(-0.0f);
     CeilingSlider.addListener(this);
     addAndMakeVisible(CeilingSlider);
@@ -76,11 +76,11 @@ void LimiterAudioProcessorEditor::resized()
 void LimiterAudioProcessorEditor::sliderValueChanged(juce::Slider *slider)
 {
     if (slider == &InputSlider) {
-        audioProcessor.input = InputSlider.getValue();
+        audioProcessor.inputDBs = InputSlider.getValue();
     } else if (slider == &ThresholdSlider) {
-        audioProcessor.threshold = ThresholdSlider.getValue();
+        audioProcessor.thresholdDBs = ThresholdSlider.getValue();
     } else if (slider == &CeilingSlider) {
-        audioProcessor.ceiling = CeilingSlider.getValue();
+        audioProcessor.ceilingDBs = CeilingSlider.getValue();
     } else if (slider == &ReleaseSlider) {
         audioProcessor.release = ReleaseSlider.getValue();
     }
