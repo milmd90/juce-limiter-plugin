@@ -30,9 +30,14 @@ private:
     // This reference is provided as a quick way for your editor to
     // access the processor object that created it.
     LimiterAudioProcessor& audioProcessor;
+    
+    juce::Label InputLabel;
     juce::Slider InputSlider;
+    juce::Label ThresholdLabel;
     juce::Slider ThresholdSlider;
+    juce::Label CeilingLabel;
     juce::Slider CeilingSlider;
+    juce::Label ReleaseLabel;
     juce::Slider ReleaseSlider;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (LimiterAudioProcessorEditor)

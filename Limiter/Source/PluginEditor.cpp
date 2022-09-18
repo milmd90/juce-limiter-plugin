@@ -17,12 +17,22 @@ LimiterAudioProcessorEditor::LimiterAudioProcessorEditor (LimiterAudioProcessor&
     // editor's size to whatever you need it to be.
     setSize (400, 300);
     
+    InputLabel.setText ("Input", juce::dontSendNotification);
+    InputLabel.attachToComponent (&InputSlider, false);
+    InputLabel.setJustificationType(juce::Justification::centredTop);
+    addAndMakeVisible(InputLabel);
+    
     InputSlider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
     InputSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
     InputSlider.setRange(-20.0f, 0.0f, 0.01);
     InputSlider.setValue(-0.0f);
     InputSlider.addListener(this);
     addAndMakeVisible(InputSlider);
+    
+    ThresholdLabel.setText ("Threshold", juce::dontSendNotification);
+    ThresholdLabel.attachToComponent (&ThresholdSlider, false);
+    ThresholdLabel.setJustificationType(juce::Justification::centredTop);
+    addAndMakeVisible(ThresholdLabel);
     
     ThresholdSlider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
     ThresholdSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
@@ -31,12 +41,22 @@ LimiterAudioProcessorEditor::LimiterAudioProcessorEditor (LimiterAudioProcessor&
     ThresholdSlider.addListener(this);
     addAndMakeVisible(ThresholdSlider);
     
+    CeilingLabel.setText ("Ceiling", juce::dontSendNotification);
+    CeilingLabel.attachToComponent (&CeilingSlider, false);
+    CeilingLabel.setJustificationType(juce::Justification::centredTop);
+    addAndMakeVisible(CeilingLabel);
+    
     CeilingSlider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
     CeilingSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
     CeilingSlider.setRange(-30.0f, 0.0f, 0.01);
     CeilingSlider.setValue(-0.0f);
     CeilingSlider.addListener(this);
     addAndMakeVisible(CeilingSlider);
+    
+    ReleaseLabel.setText ("Release", juce::dontSendNotification);
+    ReleaseLabel.attachToComponent (&ReleaseSlider, false);
+    ReleaseLabel.setJustificationType(juce::Justification::centredTop);
+    addAndMakeVisible(ReleaseLabel);
     
     ReleaseSlider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
     ReleaseSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
@@ -67,10 +87,11 @@ void LimiterAudioProcessorEditor::resized()
     // subcomponents in your editor..
     int boarder = getWidth()/40;
     int frame = getWidth()-2*boarder;
-    InputSlider.setBounds (frame/4*0 +boarder, boarder, 100, 150);
-    ThresholdSlider.setBounds (frame/4*1 +boarder, boarder, 100, 150);
-    CeilingSlider.setBounds (frame/4*2 +boarder, boarder, 100, 150);
-    ReleaseSlider.setBounds (frame/4*3 +boarder, boarder, 100, 150);
+    int levelAlign = getHeight() - 150 - boarder;
+    InputSlider.setBounds (frame/4*0 +boarder, levelAlign, 100, 150);
+    ThresholdSlider.setBounds (frame/4*1 +boarder, levelAlign, 100, 150);
+    CeilingSlider.setBounds (frame/4*2 +boarder, levelAlign, 100, 150);
+    ReleaseSlider.setBounds (frame/4*3 +boarder, levelAlign, 100, 150);
 }
 
 void LimiterAudioProcessorEditor::sliderValueChanged(juce::Slider *slider)
