@@ -95,14 +95,17 @@ void LimiterAudioProcessor::prepareToPlay (double sampleRate, int samplesPerBloc
 {
     // Use this method as the place to do any pre-playback
     // initialisation that you need..
-    DBG(sampleRate);
     rate = sampleRate;
+    
+    auto totalNumInputChannels = getTotalNumInputChannels();
+    attenuatedSignal = new float[totalNumInputChannels];
 }
 
 void LimiterAudioProcessor::releaseResources()
 {
     // When playback stops, you can use this as an opportunity to free up any
     // spare memory, etc.
+    delete[] attenuatedSignal;
 }
 
 #ifndef JucePlugin_PreferredChannelConfigurations
@@ -152,25 +155,28 @@ void LimiterAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce
     // the samples and the outer loop is handling the channels.
     // Alternatively, you can process the samples with the channels
     // interleaved by keeping the same state.
-    
-    auto* channelDataL = buffer.getWritePointer (0);
-    auto* channelDataR = buffer.getWritePointer (1);
-    
     for (int sample = 0; sample < buffer.getNumSamples(); ++sample)
     {
-        float inputSignalL = channelDataL[sample];
-        float inputSignalR = channelDataR[sample];
+        float totalSignal = 0.0f;
+        for (int channel = 0; channel < totalNumInputChannels; ++channel)
+        {
+            auto* channelData = buffer.getWritePointer(channel);
+            float inputSignal = channelData[sample];
+            float inputDBs = channel == 0 ? inputLDBs : inputRDBs ;
+            float signal = applyInputAttenuation(inputDBs, inputSignal);
+            
+            attenuatedSignal[channel] = signal;
+            totalSignal += signal;
+        }
         
-        float attenuatedSignalL = applyInputAttenuation(inputLDBs, inputSignalL);
-        float attenuatedSignalR = applyInputAttenuation(inputRDBs, inputSignalR);
+        setCompression(totalSignal/totalNumInputChannels);
         
-        setCompression(attenuatedSignalL, attenuatedSignalR);
-        
-        float compressedSignalL = applyCompression(attenuatedSignalL);
-        float compressedSignalLR = applyCompression(attenuatedSignalR);
-        
-        channelDataL[sample] = applyCeiling(compressedSignalL);
-        channelDataR[sample] = applyCeiling(compressedSignalLR);
+        for (int channel = 0; channel < totalNumInputChannels; ++channel)
+        {
+            auto* channelData = buffer.getWritePointer(channel);
+            float compressedSignal = applyCompression(attenuatedSignal[channel]);
+            channelData[sample] = applyCeiling(compressedSignal);
+        }
     }
 }
 
@@ -179,9 +185,7 @@ float LimiterAudioProcessor::applyInputAttenuation (float inputDBs, float signal
     return signal * input;
 }
 
-void LimiterAudioProcessor::setCompression(float signalL, float signalR) {
-    float avgSignal = (signalL + signalR) / 2;
-    
+void LimiterAudioProcessor::setCompression(float avgSignal) {
     float threshold = juce::Decibels::decibelsToGain(thresholdDBs);
     if (compression < 1) {
         compression = std::min(1.0f, (compression + releaseStep));
@@ -196,7 +200,7 @@ void LimiterAudioProcessor::setCompression(float signalL, float signalR) {
     float aboveThreshold = (std::abs(avgSignal) - threshold) * ratio;
     compression = (aboveThreshold + threshold) / std::abs(avgSignal);
 
-    int numReleaseSteps = release * rate/1000.0;
+    int numReleaseSteps = release * rate / 1000.0;
     releaseStep = compression / numReleaseSteps;
 
     return;

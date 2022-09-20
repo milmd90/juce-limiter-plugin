@@ -68,12 +68,14 @@ public:
     
     float compression = 1.0f;
     float releaseStep = 0.0f;
+    
+    float* attenuatedSignal;
 
 private:
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (LimiterAudioProcessor)
     float applyInputAttenuation(float inputDBs, float signal);
-    void setCompression(float signalL, float signalR);
+    void setCompression(float avgSignalL);
     float applyCompression(float signal);
     float applyCeiling(float signal);
 };
