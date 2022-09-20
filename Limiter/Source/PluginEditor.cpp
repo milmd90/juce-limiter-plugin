@@ -18,16 +18,23 @@ LimiterAudioProcessorEditor::LimiterAudioProcessorEditor (LimiterAudioProcessor&
     setSize (400, 300);
     
     InputLabel.setText ("Input", juce::dontSendNotification);
-    InputLabel.attachToComponent (&InputSlider, false);
+    InputLabel.attachToComponent (&InputSliderL, false);
     InputLabel.setJustificationType(juce::Justification::centredTop);
     addAndMakeVisible(InputLabel);
     
-    InputSlider.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
-    InputSlider.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
-    InputSlider.setRange(-20.0f, 0.0f, 0.01);
-    InputSlider.setValue(-0.0f);
-    InputSlider.addListener(this);
-    addAndMakeVisible(InputSlider);
+    InputSliderL.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
+    InputSliderL.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
+    InputSliderL.setRange(-20.0f, 0.0f, 0.01);
+    InputSliderL.setValue(-0.0f);
+    InputSliderL.addListener(this);
+    addAndMakeVisible(InputSliderL);
+    
+    InputSliderR.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
+    InputSliderR.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
+    InputSliderR.setRange(-20.0f, 0.0f, 0.01);
+    InputSliderR.setValue(-0.0f);
+    InputSliderR.addListener(this);
+    addAndMakeVisible(InputSliderR);
     
     ThresholdLabel.setText ("Threshold", juce::dontSendNotification);
     ThresholdLabel.attachToComponent (&ThresholdSlider, false);
@@ -88,16 +95,19 @@ void LimiterAudioProcessorEditor::resized()
     int boarder = getWidth()/40;
     int frame = getWidth()-2*boarder;
     int levelAlign = getHeight() - 150 - boarder;
-    InputSlider.setBounds (frame/4*0 +boarder, levelAlign, 100, 150);
-    ThresholdSlider.setBounds (frame/4*1 +boarder, levelAlign, 100, 150);
-    CeilingSlider.setBounds (frame/4*2 +boarder, levelAlign, 100, 150);
-    ReleaseSlider.setBounds (frame/4*3 +boarder, levelAlign, 100, 150);
+    InputSliderL.setBounds (frame/5*0 +boarder, levelAlign, 100, 150);
+    InputSliderR.setBounds (frame/5*1 +boarder, levelAlign, 100, 150);
+    ThresholdSlider.setBounds (frame/5*2 +boarder, levelAlign, 100, 150);
+    CeilingSlider.setBounds (frame/5*3 +boarder, levelAlign, 100, 150);
+    ReleaseSlider.setBounds (frame/5*4 +boarder, levelAlign, 100, 150);
 }
 
 void LimiterAudioProcessorEditor::sliderValueChanged(juce::Slider *slider)
 {
-    if (slider == &InputSlider) {
-        audioProcessor.inputDBs = InputSlider.getValue();
+    if (slider == &InputSliderL) {
+        audioProcessor.inputLDBs = InputSliderL.getValue();
+    } else if (slider == &InputSliderR) {
+        audioProcessor.inputRDBs = InputSliderR.getValue();
     } else if (slider == &ThresholdSlider) {
         audioProcessor.thresholdDBs = ThresholdSlider.getValue();
     } else if (slider == &CeilingSlider) {

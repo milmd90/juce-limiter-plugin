@@ -152,48 +152,63 @@ void LimiterAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce
     // the samples and the outer loop is handling the channels.
     // Alternatively, you can process the samples with the channels
     // interleaved by keeping the same state.
-    for (int channel = 0; channel < totalNumInputChannels; ++channel)
+    
+    auto* channelDataL = buffer.getWritePointer (0);
+    auto* channelDataR = buffer.getWritePointer (1);
+    
+    for (int sample = 0; sample < buffer.getNumSamples(); ++sample)
     {
-        auto* channelData = buffer.getWritePointer (channel);
-
-        // ..do something to the data...
-        for (int sample = 0; sample < buffer.getNumSamples(); ++sample)
-        {
-            float inputSignal = channelData[sample];
-            float attenuatedSignal = applyInputAttenuation(inputSignal);
-            float compressedSignal = applyThresholdAttenuation(attenuatedSignal);
-            channelData[sample] = applyCeilingAttenuation(compressedSignal);
-        }
+        float inputSignalL = channelDataL[sample];
+        float inputSignalR = channelDataR[sample];
+        
+        float attenuatedSignalL = applyInputAttenuation(inputLDBs, inputSignalL);
+        float attenuatedSignalR = applyInputAttenuation(inputRDBs, inputSignalR);
+        
+        setCompression(attenuatedSignalL, attenuatedSignalR);
+        
+        float compressedSignalL = applyCompression(attenuatedSignalL);
+        float compressedSignalLR = applyCompression(attenuatedSignalR);
+        
+        channelDataL[sample] = applyCeiling(compressedSignalL);
+        channelDataR[sample] = applyCeiling(compressedSignalLR);
     }
 }
 
-float LimiterAudioProcessor::applyInputAttenuation (float signal) {
+float LimiterAudioProcessor::applyInputAttenuation (float inputDBs, float signal) {
     float input = juce::Decibels::decibelsToGain(inputDBs);
     return signal * input;
 }
 
-float LimiterAudioProcessor::applyThresholdAttenuation (float signal) {
+void LimiterAudioProcessor::setCompression(float signalL, float signalR) {
+    float avgSignal = (signalL + signalR) / 2;
+    
     float threshold = juce::Decibels::decibelsToGain(thresholdDBs);
     if (compression < 1) {
         compression = std::min(1.0f, (compression + releaseStep));
     }
-    float newSignal = signal * compression;
+    float newCompressedSignal = avgSignal * compression;
     
-    if (std::abs(newSignal) < threshold) {
-        return newSignal;
-    } else {
-        // use unattenuated signal for new calc
-        float aboveThreshold = (std::abs(signal) - threshold) * ratio;
-        compression = (aboveThreshold + threshold) / std::abs(signal);
-
-        int numReleaseSteps = release * rate/1000.0;
-        releaseStep = compression / numReleaseSteps;
-
-        return signal * compression;
+    if (std::abs(newCompressedSignal) < threshold) {
+        return;
     }
+    
+    // use avgAttenuatedSignal signal for new calc
+    float aboveThreshold = (std::abs(avgSignal) - threshold) * ratio;
+    compression = (aboveThreshold + threshold) / std::abs(avgSignal);
+
+    int numReleaseSteps = release * rate/1000.0;
+    releaseStep = compression / numReleaseSteps;
+
+    return;
 }
 
-float LimiterAudioProcessor::applyCeilingAttenuation (float signal) {
+float LimiterAudioProcessor::applyCompression (float signal) {
+    float threshold = juce::Decibels::decibelsToGain(thresholdDBs);
+    float makeupGain = 1.0f / threshold;
+    return signal * compression * makeupGain;
+}
+
+float LimiterAudioProcessor::applyCeiling (float signal) {
     float ceiling = juce::Decibels::decibelsToGain(ceilingDBs);
     float gain = ceiling/std::max(ceiling, std::abs(signal));
     return signal * gain;

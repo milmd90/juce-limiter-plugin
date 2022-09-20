@@ -60,18 +60,20 @@ public:
     double rate = NULL;
     float ratio = 1.0f / 20.0f;
     
-    float inputDBs { 0.0 };
-    float thresholdDBs { 0.0 };
-    float ceilingDBs { 0.0 };
-    float release { 0.0 };
+    float inputLDBs { 0.0f };
+    float inputRDBs { 0.0f };
+    float thresholdDBs { 0.0f };
+    float ceilingDBs { 0.0f };
+    float release { 0.0f };
     
-    float compression = 1.0;
-    float releaseStep = 0.0;
+    float compression = 1.0f;
+    float releaseStep = 0.0f;
 
 private:
     //==============================================================================
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (LimiterAudioProcessor)
-    float applyInputAttenuation (float signal);
-    float applyThresholdAttenuation (float signal);
-    float applyCeilingAttenuation (float signal);
+    float applyInputAttenuation(float inputDBs, float signal);
+    void setCompression(float signalL, float signalR);
+    float applyCompression(float signal);
+    float applyCeiling(float signal);
 };

@@ -32,7 +32,8 @@ private:
     LimiterAudioProcessor& audioProcessor;
     
     juce::Label InputLabel;
-    juce::Slider InputSlider;
+    juce::Slider InputSliderL;
+    juce::Slider InputSliderR;
     juce::Label ThresholdLabel;
     juce::Slider ThresholdSlider;
     juce::Label CeilingLabel;
