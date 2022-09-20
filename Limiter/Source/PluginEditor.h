@@ -31,8 +31,9 @@ private:
     // access the processor object that created it.
     LimiterAudioProcessor& audioProcessor;
     
-    juce::Label InputLabel;
+    juce::Label InputLabelL;
     juce::Slider InputSliderL;
+    juce::Label InputLabelR;
     juce::Slider InputSliderR;
     juce::Label ThresholdLabel;
     juce::Slider ThresholdSlider;

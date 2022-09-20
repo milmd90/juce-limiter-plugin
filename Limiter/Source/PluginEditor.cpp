@@ -17,10 +17,10 @@ LimiterAudioProcessorEditor::LimiterAudioProcessorEditor (LimiterAudioProcessor&
     // editor's size to whatever you need it to be.
     setSize (400, 300);
     
-    InputLabel.setText ("Input", juce::dontSendNotification);
-    InputLabel.attachToComponent (&InputSliderL, false);
-    InputLabel.setJustificationType(juce::Justification::centredTop);
-    addAndMakeVisible(InputLabel);
+    InputLabelL.setText ("Input L", juce::dontSendNotification);
+    InputLabelL.attachToComponent (&InputSliderL, false);
+    InputLabelL.setJustificationType(juce::Justification::centredTop);
+    addAndMakeVisible(InputLabelL);
     
     InputSliderL.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
     InputSliderL.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
@@ -28,6 +28,11 @@ LimiterAudioProcessorEditor::LimiterAudioProcessorEditor (LimiterAudioProcessor&
     InputSliderL.setValue(-0.0f);
     InputSliderL.addListener(this);
     addAndMakeVisible(InputSliderL);
+    
+    InputLabelR.setText ("Input R", juce::dontSendNotification);
+    InputLabelR.attachToComponent (&InputSliderR, false);
+    InputLabelR.setJustificationType(juce::Justification::centredTop);
+    addAndMakeVisible(InputLabelR);
     
     InputSliderR.setSliderStyle(juce::Slider::SliderStyle::LinearVertical);
     InputSliderR.setTextBoxStyle(juce::Slider::TextBoxBelow, false, 50, 20);
@@ -92,14 +97,14 @@ void LimiterAudioProcessorEditor::resized()
     
     // This is generally where you'll want to lay out the positions of any
     // subcomponents in your editor..
-    int boarder = getWidth()/40;
-    int frame = getWidth()-2*boarder;
-    int levelAlign = getHeight() - 150 - boarder;
-    InputSliderL.setBounds (frame/5*0 +boarder, levelAlign, 100, 150);
-    InputSliderR.setBounds (frame/5*1 +boarder, levelAlign, 100, 150);
-    ThresholdSlider.setBounds (frame/5*2 +boarder, levelAlign, 100, 150);
-    CeilingSlider.setBounds (frame/5*3 +boarder, levelAlign, 100, 150);
-    ReleaseSlider.setBounds (frame/5*4 +boarder, levelAlign, 100, 150);
+    int boarder = 10;
+    int frameX = getWidth()-2*boarder;
+    int frameY = getHeight()-2*boarder;
+    InputSliderL.setBounds   (frameX/5*0 +boarder, frameY * 0.2 + boarder, frameX/5, frameY * 0.8);
+    InputSliderR.setBounds   (frameX/5*1 +boarder, frameY * 0.2 + boarder, frameX/5, frameY * 0.8);
+    ThresholdSlider.setBounds(frameX/5*2 +boarder, frameY * 0.2 + boarder, frameX/5, frameY * 0.8);
+    CeilingSlider.setBounds  (frameX/5*3 +boarder, frameY * 0.2 + boarder, frameX/5, frameY * 0.8);
+    ReleaseSlider.setBounds  (frameX/5*4 +boarder, frameY * 0.2 + boarder, frameX/5, frameY * 0.8);
 }
 
 void LimiterAudioProcessorEditor::sliderValueChanged(juce::Slider *slider)
