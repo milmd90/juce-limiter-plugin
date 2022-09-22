@@ -5,6 +5,9 @@
               pluginManufacturer="Matthew Miller" pluginVST3Category="Dynamics">
   <MAINGROUP id="ShsMT1" name="Limiter">
     <GROUP id="{8D839F5C-A988-743E-7DAD-076A91B88547}" name="Source">
+      <FILE id="IIzuCo" name="CustomSlider.cpp" compile="1" resource="0"
+            file="Source/CustomSlider.cpp"/>
+      <FILE id="C7HyNm" name="CustomSlider.h" compile="0" resource="0" file="Source/CustomSlider.h"/>
       <FILE id="B7GQbI" name="PluginProcessor.cpp" compile="1" resource="0"
             file="Source/PluginProcessor.cpp"/>
       <FILE id="VLw1uk" name="PluginProcessor.h" compile="0" resource="0"

@@ -10,6 +10,7 @@
 
 #include <JuceHeader.h>
 #include "PluginProcessor.h"
+#include "CustomSlider.h"
 
 //==============================================================================
 /**
@@ -40,7 +41,7 @@ private:
     juce::Label CeilingLabel;
     juce::Slider CeilingSlider;
     juce::Label ReleaseLabel;
-    juce::Slider ReleaseSlider;
+    CustomSlider ReleaseSlider;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (LimiterAudioProcessorEditor)
 };
